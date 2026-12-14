@@ -1,0 +1,18 @@
+# installed by npm install
+node_modules/
+# built by npx vite build
+dist/
+
+# viewer JSON: 798 files, ~800 MB, written by notebooks/Semantic_Pipeline.ipynb section 1.8
+viewer/public/data/target_words/
+viewer/public/data/*.json
+# full data as zips: too big for git (GitHub refuses files over 100 MB); attach them to a GitHub Release instead
+*.zip
+
+# source data is not redistributed (see README)
+*.xlsx
+
+.env
+.claude/
+.ipynb_checkpoints/
+__pycache__/

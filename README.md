@@ -27,10 +27,19 @@ The source data is public and is not included here:
 
 ## Running the viewer
 
-The viewer JSON files (798 files, about 800 MB) are not stored in this repository. Section 1.8 of the notebook writes them to `data/`.
+The viewer comes with a sample of 12 words, so it works straight after cloning:
 
-1. Copy the files from the notebook's `data/` folder into `viewer/public/data/target_words/`.
-2. Install Node.js, then run:
+| Group | Words in the sample |
+| --- | --- |
+| Homonyms | bank, bat, palm, seal, tear |
+| Polysemous | field, play, watch |
+| Controls | elephant, lantern, orchestra, violin |
+
+Every model and layer is included for these words: 252 book graphs in `viewer/public/data/target_words_sample/`, and their figures in `viewer/public/data/target_words_dim_reduction_sample/`.
+
+The full data covers 38 words (798 files, about 800 MB), which is too big for this repository. To use it, unzip it into `viewer/public/data/`, or rerun the notebook: section 1.8 writes the files to `data/`. The viewer lists whatever files are in `viewer/public/data/`.
+
+1. Install Node.js, then run:
 
 ```
 cd viewer
@@ -38,6 +47,6 @@ npm install
 npx vite
 ```
 
-3. Open the address it prints, normally http://localhost:5173.
+2. Open the address it prints, normally http://localhost:5173.
 
-The **Projections by word** tab works without the JSON files, because its figures are already in `viewer/public/data/target_words_dim_reduction/`. That tab loads Plotly from the internet.
+The **Projections by word** tab loads Plotly from the internet, so it needs a connection.
