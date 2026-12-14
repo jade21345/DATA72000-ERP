@@ -1,0 +1,30 @@
+# Python packages used by notebooks/Semantic_Pipeline.ipynb.
+# Versions from `pip freeze` in the Google Colab session (Python 3.13).
+# Only the packages the notebook imports (and the ones that decide their results) are listed;
+# Colab's other preinstalled packages are not needed.
+
+# models and data
+torch==2.14.1
+transformers==5.24.1
+tokenizers==0.23.3
+huggingface_hub==1.33.0
+datasets==5.0.1
+
+# analysis
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+faiss-cpu==1.16.1
+umap-learn==0.5.12
+pynndescent==0.8.0
+numba==0.64.0
+
+# word data
+nltk==3.10.4
+wordfreq==3.1.1
+
+# figures and input files
+matplotlib==3.10.0
+plotly==5.24.1
+openpyxl==3.1.5
