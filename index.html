@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Semantic Graph</title>
+</head>
+<body>
+
+  <nav id="tabs">
+    <span class="brand">Book Semantic Graph</span>
+    <div role="tablist" aria-label="Views">
+      <button role="tab" id="t-graph" data-tab="graph" aria-selected="true" aria-controls="v-graph">3D graph</button>
+      <button role="tab" id="t-emb" data-tab="emb" aria-selected="false" aria-controls="v-emb">Projections by word</button>
+    </div>
+  </nav>
+
+  <!-- ============ tab 1: three.js graph ============ -->
+  <main id="v-graph" role="tabpanel" aria-labelledby="t-graph">
+
+  <canvas id="c"></canvas>
+
+  <div id="ui" class="p">
+    <header>
+      <b id="ttl">Book Semantic Graph</b>
+      <div id="stats" class="s">Loading…</div>
+    </header>
+
+    <section id="dsec">
+      <div class="lblrow"><label class="lbl" for="dsq">Dataset</label><span id="dcount" class="s"></span></div>
+      <input id="dsq" type="search" placeholder="Search: word, model, layer…" autocomplete="off"
+             role="combobox" aria-controls="dsl" aria-expanded="false">
+      <div id="dsl" role="listbox" hidden></div>
+      <div class="facets">
+        <label>Word<select id="fw"></select></label>
+        <label>Model<select id="fm"></select></label>
+        <label>Layer<select id="fl"></select></label>
+        <label>Nodes<select id="fn"></select></label>
+      </div>
+      <div id="dinfo" class="s"></div>
+    </section>
+
+    <input id="q" type="search" placeholder="Find a book: title or author">
+
+    <section>
+      <label class="lbl" for="cb">Colour by</label>
+      <select id="cb"></select>
+      <div id="cl" hidden></div>
+      <div id="lgh" hidden></div>
+      <div id="leg"></div>
+      <button id="sa" class="wide" hidden>Show all groups</button>
+      <div id="lh" class="s">Click a group to highlight it · Shift-click to hide it</div>
+    </section>
+
+    <details>
+      <summary>Layout</summary>
+      <label class="lbl">Spread <input id="sp" type="range" min="0.8" max="5" step="0.1" value="2"></label>
+      <label class="lbl">Node size <input id="sz" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+      <div class="row">
+        <button id="ed" aria-pressed="true">Edges: on</button>
+        <button id="re" title="Restart the force simulation">Re-run layout</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>How to read this</summary>
+      <div class="s">Each node is one book. Size = number of usages. Books closer together use the word in a more similar sense.<br><br>Click a node to isolate it and its neighbours. Drag to rotate, scroll to zoom.</div>
+    </details>
+  </div>
+
+  <div id="tip" class="p"></div>
+
+  <div id="dock" class="p">
+    <div class="dh">
+      <span id="dk" class="kind"></span>
+      <div class="dtw"><b id="dt"></b><div id="ds" class="s"></div></div>
+      <div id="ol" class="seg" hidden>
+        <button id="os0" aria-pressed="true">With neighbours</button><button id="os1" aria-pressed="false">This book only</button>
+      </div>
+      <input id="df" type="search" placeholder="Filter sentences…">
+      <button id="dx" title="Clear selection (Esc)">Clear ✕</button>
+    </div>
+    <div class="db">
+      <aside id="dw"></aside>
+      <div class="dm">
+        <div id="dc" class="s"></div>
+        <div id="dl"></div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <!-- ============ tab 2: projections per target word (files in public/data/target_words_dim_reduction/) ============ -->
+  <main id="v-emb" role="tabpanel" aria-labelledby="t-emb" hidden>
+    <div class="wrap">
+      <h1>Projections by word</h1>
+      <p class="intro">Pick a word to see its books projected into 3D. Each point is one book, placed by how that book uses the word, and coloured by library class (LoCC). Drag a plot to rotate it, scroll to zoom, and hover over a point for its title.</p>
+
+      <div id="wpick">
+        <input id="wq" type="search" placeholder="Filter words…" autocomplete="off">
+        <div id="wgroups"></div>
+      </div>
+
+      <div id="wsel"></div>
+      <div id="figs" class="grid"></div>
+
+      <details id="wqual" hidden>
+        <summary>How faithful are these projections?</summary>
+        <p class="s">Squashing 768 dimensions into 3 always loses something. These scores, from the notebook, measure how much for this word (1 = perfect; darker cells are better). Hover over a column heading for what it measures.</p>
+        <div class="qt"></div>
+      </details>
+
+      <div id="extra"></div>
+    </div>
+  </main>
+
+  <div id="lb" hidden><img alt=""><div class="cap"></div></div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
