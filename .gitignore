@@ -6,8 +6,10 @@ dist/
 # viewer JSON: 798 files, ~800 MB, written by notebooks/Semantic_Pipeline.ipynb section 1.8
 viewer/public/data/target_words/
 viewer/public/data/*.json
-# full data as zips: too big for git (GitHub refuses files over 100 MB); attach them to a GitHub Release instead
+# full data as zips: only these two are committed; target_words.zip (244 MB) goes through Git LFS (see .gitattributes)
 *.zip
+!viewer/public/data/target_words.zip
+!viewer/public/data/target_words_dim_reduction.zip
 
 # source data is not redistributed (see README)
 *.xlsx
